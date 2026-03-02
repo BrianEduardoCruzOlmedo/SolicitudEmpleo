@@ -1,0 +1,350 @@
+﻿@page "/"
+@using SolicitudEmpleo.Modelo
+@using Microsoft.AspNetCore.Components.Forms
+
+<div class="main-page">
+    <EditForm Model="@modelo" OnValidSubmit="HandleValidSubmit" class="solicitud-container">
+        <DataAnnotationsValidator />
+
+        @* ENCABEZADO *@
+        <div class="section-header row">
+            <div class="col-9">
+                <h1 class="main-title">Solicitud de Empleo</h1>
+                <div class="linea-firma">
+                    <span>Nombre del Alumno:</span>
+                    <span class="nombre-destacado">Brian Eduardo Cruz Olmedo</span>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-7 box-brown">
+                        <label>Puesto que solicita</label>
+                        <InputText @bind-Value="modelo.head.Puesto_que_Solicita" class="input-line" />
+                    </div>
+                    <div class="col-5 box-brown">
+
+                    <div class="row mt-3">
+                        <div class="col-12 box-brown">
+                            <label>Fecha de Solicitud</label>
+                            <InputText @bind-Value="modelo.head.Fecha_de_Solicitud" class="input-line" />
+                        </div>
+                            <div class="col-12 box-brown">
+                                <label>Sueldo Mensual Deseado</label>
+                                <InputText @bind-Value="modelo.head.Sueldo_Mensual_Deseado" class="input-line" />
+                            </div>
+                            <div class="col-12 box-brown">
+                                <label>Sueldo Mensual Aprobado</label>
+                                <InputText @bind-Value="modelo.head.Sueldo_Mensual_Aprobado" class="input-line" />
+                            </div>
+                            <div class="col-12 box-brown">
+                                <label>Fecha de Contratacion</label>
+                                <InputText @bind-Value="modelo.head.Fecha_de_Contratacion" class="input-line" />
+                            </div>
+                    </div>
+                   </div>
+                </div>
+            </div>
+
+            @* RECUADRO DE FOTO *@
+            <div class="col-3 text-center">
+                <div class="foto-recuadro">
+                    @if (!string.IsNullOrEmpty(modelo.head.Foto))
+                    {
+                        <img src="@modelo.head.Foto" />
+                    }
+                    else
+                    {
+                        <p>FOTOGRAFÍA<br />RECIENTE</p>
+                    }
+                </div>
+                <InputFile OnChange="OnInputFileChange" class="form-control form-control-sm mt-1" />
+            </div>
+        </div>
+
+        @* SECCIÓN DATOS PERSONALES *@
+        <div class="section-card mt-3">
+            <div class="section-title">DATOS PERSONALES</div>
+            <div class="p-2">
+                <div class="row">
+                    <div class="col-3"><label>Apellido Paterno</label><InputText @bind-Value="modelo.datos_Personales.Apellido_Paterno" class="input-line" /></div>
+                    <div class="col-3"><label>Apellido Materno</label><InputText @bind-Value="modelo.datos_Personales.Apellido_Materno" class="input-line" /></div>
+                    <div class="col-4"><label>Nombre(s)</label><InputText @bind-Value="modelo.datos_Personales.Nombres" class="input-line" /></div>
+                    <div class="col-1"><label>Edad</label><InputNumber @bind-Value="modelo.datos_Personales.Edad" class="input-line" /></div>
+                    <div class="col-1"><label>Estatura</label><InputNumber @bind-Value="modelo.datos_Personales.Estatura" class="input-line" /></div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-4"><label>Domicilio</label><InputText @bind-Value="modelo.datos_Personales.Domicilio" class="input-line" /></div>
+                    <div class="col-2"><label>Colonia</label><InputText @bind-Value="modelo.datos_Personales.Colonia" class="input-line" /></div>
+                    <div class="col-2"><label>Codigo Postal</label><InputText @bind-Value="modelo.datos_Personales.Codigo_Postal" class="input-line" /></div>
+                    <div class="col-2"><label>Alcaldia o Muncipio</label><InputText @bind-Value="modelo.datos_Personales.Alcaldia_o_Muncipio" class="input-line" /></div>
+                    <div class="col-1"><label>Peso</label><InputNumber @bind-Value="modelo.datos_Personales.Peso" class="input-line" /></div>
+                    <div class="col-1"><label>Estatura</label><InputNumber @bind-Value="modelo.datos_Personales.Estatura" class="input-line" /></div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-4"><label>Lugar de Nacimiento</label><InputText @bind-Value="modelo.datos_Personales.Lugar_de_Nacimiento" class="input-line" /></div>
+                    <div class="col-2"><label>Nacionalidad</label><InputText @bind-Value="modelo.datos_Personales.Nacionalidad" class="input-line" /></div>
+                    <div class="col-2"><label>Fecha de Nacimiento</label><InputDate @bind-Value="modelo.datos_Personales.Fecha_de_Nacimiento" class="input-line" /></div>
+                    <div class="col-2"><label>Telefono</label><InputNumber @bind-Value="modelo.datos_Personales.Telefono" class="input-line" /></div>
+                    <div class="col-2"><label>Telefono Celular</label><InputNumber @bind-Value="modelo.datos_Personales.Telefono_Celular" class="input-line" /></div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-4"><label>Vive con</label><InputText @bind-Value="modelo.datos_Personales.Vive_con" class="input-line" /></div>
+                    <div class="col-4"><label>Estado Civil</label><InputText @bind-Value="modelo.datos_Personales.Estado_Civil" class="input-line" /></div>
+                    <div class="col-4"><label>Correo Electronico</label><InputText @bind-Value="modelo.datos_Personales.Correo_Electronico" class="input-line" /></div>
+
+                </div>
+                <div class="row mt-2">
+                    <div class="col-6">
+                        <div class="row">
+                            <div class="col-3"><label>Hijos</label><InputCheckbox @bind-Value="modelo.datos_Personales.Personas_que_dependan_de_usted.Hijos" class="input-line" /></div>
+                            <div class="col-3"><label>Conyuge</label><InputCheckbox @bind-Value="modelo.datos_Personales.Personas_que_dependan_de_usted.Conyuge" class="input-line" /></div>
+                            <div class="col-3"><label>Padres</label><InputCheckbox @bind-Value="modelo.datos_Personales.Personas_que_dependan_de_usted.Padres" class="input-line" /></div>
+                            <div class="col-3"><label>Otros</label><InputCheckbox @bind-Value="modelo.datos_Personales.Personas_que_dependan_de_usted.Otros" class="input-line" /></div>
+                        </div>
+                    </div>
+                    <div class="col-2"><label>Facebook</label><InputText @bind-Value="modelo.datos_Personales.Facebook" class="input-line" /></div>
+                    <div class="col-2"><label>X</label><InputText @bind-Value="modelo.datos_Personales.Twitter" class="input-line" /></div>
+                    <div class="col-2"><label>Instagram</label><InputText @bind-Value="modelo.datos_Personales.Instagram" class="input-line" /></div>
+
+                </div>
+            </div>
+        </div>
+        @* SECCIÓN DOCUMENTACION *@
+        <div class="section-card mt-3">
+            <div class="section-title">DOCUMENTACION</div>
+            <div class="p-2">
+                <div class="row">
+                    <div class="col-6">
+                        <label>CURP</label>
+                        <InputText @bind-Value="modelo.documentacion.CURP"  class="input-line" />
+                    </div>
+                    <div class="col-6">
+                        <label>AFORE</label>
+                        <InputText @bind-Value="modelo.documentacion.AFORE" class="input-line" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-3">
+                        <label>RFC</label>
+                        <InputText @bind-Value="modelo.documentacion.RFC" class="input-line" />
+                    </div>
+                    <div class="col-3">
+                        <label>NSS</label>
+                        <InputText @bind-Value="modelo.documentacion.NSS" class="input-line" />
+                    </div>
+                    <div class="col-3">
+                        <label>CARTTILLA MILINAR NO.</label>
+                        <InputText @bind-Value="modelo.documentacion.Cartilla_Militar_No" class="input-line" />
+                    </div>
+                    <div class="col-3">
+                        <label>PASAPORTE NO.</label>
+                        <InputText @bind-Value="modelo.documentacion.Pasaporte_No" class="input-line" />
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-2">
+                        <label>Tiene licencia de manejo</label>
+                        <InputCheckbox @bind-Value="modelo.documentacion.Licencia_de_Conducir" class="input-line" />
+                    </div>
+                    <div class="col-1">
+                        <label>Clase</label>
+                        <InputText @bind-Value="modelo.documentacion.Tipo_de_Licencia" class="input-line" />
+                    </div>
+                    <div class="col-2">
+                        <label>No. de Licencia</label>
+                        <InputText @bind-Value="modelo.documentacion.Numero_de_Licencia" class="input-line" />
+                    </div>
+                    <div class="col-1">
+                        <label>Vigencia</label>
+                        <InputDate @bind-Value="modelo.documentacion.Vigencia_de_Licencia" class="input-line" />
+                    </div>
+                    <div class="col-6">
+                        <label>Siendo extranjero, ¿Que documentos le permite trabajar en el pais? </label>
+                        <InputText @bind-Value="modelo.documentacion.Documentos" class="input-line" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* SECCIÓN ESTADO DE SALUD *@
+        <div class="section-card mt-3">
+            <div class="section-title">ESTADO DE SALUD Y HÁBITOS PERSONALES</div>
+            <div class="p-2">
+                <div class="row">
+                    <div class="col-5">
+                        <label>¿Cómo considera su estado de salud actual?</label>
+                        <div class="d-flex gap-3">
+                            @foreach (var estado in Enum.GetValues(typeof(Estado_de_Salud)))
+                            {
+                                <label><input type="radio" name="salud" value="@estado" @onchange="@(() => modelo.estado_De_Salud.Estado_Actual = estado.ToString())" /> @estado</label>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <label>¿Padece enfermedad crónica?</label>
+                        <InputCheckbox @bind-Value="modelo.estado_De_Salud.Padece_Enfermedad_Cronica" placeholder="Explique si marcar Sí" class="input-line" />
+                    </div>
+                    <div class="col-4">
+                        <label>¿Explique?</label>
+                        <InputText @bind-Value="modelo.estado_De_Salud.Explique_Enfermedad" placeholder="Explique si marcar Sí" class="input-line" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-4">
+                        <label>¿Practica Ud. algun Deporte?</label>
+                        <InputText @bind-Value="modelo.estado_De_Salud.Deporte_que_Practica" placeholder="Explique si marcar Sí" class="input-line" />
+                    </div>
+                    <div class="col-4">
+                        <label>¿Pertenece a algun club social o deportivo?</label>
+                        <InputText @bind-Value="modelo.estado_De_Salud.Pertenencia_Club_Social" placeholder="Explique si marcar Sí" class="input-line" />
+                    </div>
+                    <div class="col-4">
+                        <label>¿Cual es su pasatiempo favorito?</label>
+                        <InputText @bind-Value="modelo.estado_De_Salud.Pasatiempo_Favorito" placeholder="Explique si marcar Sí" class="input-line" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <label>¿Cual es tu meta en la vida?</label>
+                        <InputText @bind-Value="modelo.estado_De_Salud.Meta_en_la_Vida" placeholder="Explique si marcar Sí" class="input-line" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* TABLA DATOS FAMILIARES *@
+        <div class="section-card mt-3">
+            <div class="section-title">DATOS FAMILIARES</div>
+            <table class="table-solicitud">
+                <thead>
+                    <tr>
+                        <th>PARENTESCO</th>
+                        <th>NOMBRE</th>
+                        <th>VIVE</th>
+                        <th>EDAD</th>
+                        <th>FINADO</th>
+                        <th>Domicilio</th>
+                        <th>OCUPACIÓN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in modelo.datos_Familiares.Integrantes)
+                    {
+                        <tr>
+                            <td class="bg-label">@f.Parentesco</td>
+                            <td><input @bind="f.Nombre" class="input-table" /></td>
+                            <td><input type="checkbox" @bind="f.Vive" /></td>
+                            <td><input type="number" @bind="f.Edad" class="input-table" /></td>
+                            <td><input type="number" @bind="f.Finado" class="input-table" /></td>
+                            <td><input type="number" @bind="f.Domicilio" class="input-table" /></td>
+                            <td><input @bind="f.Ocupacion" class="input-table" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @* TABLA ESCOLARIDAD *@
+        <div class="section-card mt-3">
+            <div class="section-title">ESCOLARIDAD</div>
+            <table class="table-solicitud">
+                <thead>
+                    <tr>
+                        <th>NIVEL</th>
+                        <th>NOMBRE DE LA ESCUELA</th>
+                        <th>DIRECCIÓN</th>
+                        <th>Fechas</th>
+                        <th>AÑOS</th>
+                        <th>TÍTULO RECIBIDO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in modelo.escolaridad.Historial)
+                    {
+                        <tr>
+                            <td class="bg-label">@e.Nivel</td>
+                            <td><input @bind="e.Nombre_Escuela" class="input-table" /></td>
+                            <td><input @bind="e.Direccion" class="input-table" /></td>
+                            <td><input @bind="e.Fecha_Inicio_Fin" class="input-table" /></td>
+                            <td><input @bind="e.Anios" class="input-table" style="width: 40px;" /></td>
+                            <td><input @bind="e.Titulo_Recibido" class="input-table" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="row">
+                <div class="col-12">
+                    <label>Estudios que esta efectuando en la realidad</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <label>Escuela:</label>
+                    <InputText @bind-Value="modelo.escolaridad.Estudio_Actual_Escuela" class="input-line" />
+                </div>
+
+                <div class="col-3">
+                    <label>Horario:</label>
+                    <InputText @bind-Value="modelo.escolaridad.Horario" class="input-line" />
+                </div>
+
+                <div class="col-3">
+                    <label>Curso o Carrera:</label>
+                    <InputText @bind-Value="modelo.escolaridad.Curso_o_Carrera" class="input-line" />
+                </div>
+
+                <div class="col-3">
+                    <label>Grado:</label>
+                    <InputText @bind-Value="modelo.escolaridad.Grado" class="input-line" />
+                </div>
+            </div>
+        </div>
+
+      
+    </EditForm>
+</div>
+@code {
+    private Datos modelo = new Datos
+    {
+        head = new(),
+        datos_Personales = new(),
+        estado_De_Salud = new(),
+        datos_Familiares = new(),
+        escolaridad = new(),
+        documentacion = new(),
+    };
+
+    protected override void OnInitialized()
+    {
+        // Inicializar filas de Familiares
+        modelo.datos_Familiares.Integrantes = new List<Familiar> {
+            new Familiar { Parentesco = "PADRE" },
+            new Familiar { Parentesco = "MADRE" },
+            new Familiar { Parentesco = "ESPOSA(O)" }
+        };
+
+        // Inicializar filas de Escolaridad
+        modelo.escolaridad.Historial = new List<GradoEscolar> {
+            new GradoEscolar { Nivel = "PRIMARIA" },
+            new GradoEscolar { Nivel = "SECUNDARIA" },
+            new GradoEscolar { Nivel = "PREPARATORIA" },
+            new GradoEscolar { Nivel = "PROFESIONAL" }
+        };
+        modelo.datos_Personales.Personas_que_dependan_de_usted = new Personas_que_dependan_de_usted();
+    }
+
+    private async Task OnInputFileChange(InputFileChangeEventArgs e)
+    {
+        var format = "image/png";
+        var imageFile = await e.File.RequestImageFileAsync(format, 200, 200);
+        var buffer = new byte[imageFile.Size];
+        await imageFile.OpenReadStream().ReadAsync(buffer);
+        modelo.head.Foto = $"data:{format};base64,{Convert.ToBase64String(buffer)}";
+    }
+
+    private void HandleValidSubmit()
+    {
+        Console.WriteLine("Formulario Enviado");
+    }
+}
